@@ -244,6 +244,21 @@ A user can have data from all autosomes in the haplotype files, or just one chro
 The script will run for every gene with available variant data, and skip the rest.
 We tipycally ran `mixqtl` by chromosome, so that we can parallelize the jobs in an HPC cluster accordingly.
 
+### haplotype genotype
+
+We provide a python-based script to convert from vcf genotypes to this script's supported format in this repository,
+[parse_vcf.py](https://github.com/liangyy/mixqtl/blob/master/scripts/parse_vcf.py). 
+It depends on python 3, `cyvcf2`, and can be run like so:
+```bash
+wget https://www.ebi.ac.uk/arrayexpress/files/E-GEUV-1/GEUVADIS.chr22.PH1PH2_465.IMPFRQFILT_BIALLELIC_PH.annotv2.genotypes.vcf.gz
+
+python /home/heroico/Documents/Projects/3rd/yanyu/mixqtl/scripts/parse_vcf.py \
+-vcf GEUVADIS.chr22.PH1PH2_465.IMPFRQFILT_BIALLELIC_PH.annotv2.genotypes.vcf.gz \
+-output_prefix converted/geuvadis_
+```
+
+This will take any vcf, and generate the appropriate haplotype genotype files,
+one file per chromosome.
 
 # Running mixQTL with sample data
 
