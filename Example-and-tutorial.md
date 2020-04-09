@@ -14,9 +14,7 @@ This is robust and can run on any modern pc with enough RAM (typically 20gb for 
 This implementation is available [here](https://github.com/liangyy/mixqtl).
 This tutorial is concerned with this implementation.
 
-Additionally, for the power user, we provide a GPU-based computation approach via TensorQTL,
-available [here](https://github.com/liangyy/tensorqtl).
-You can see sample jupyter notebooks [here](https://github.com/liangyy/project-ase), 
+Additionally, for the power user, we provide a pilot implementation with tensorQTL in this [fork](https://github.com/liangyy/tensorqtl) with a sample jupyter notebook [here](https://github.com/liangyy/project-ase). A more streamlined version is being implemented in the official tensorQTL repo [here](https://github.com/broadinstitute/tensorqtl).
 
 
 # Software installation.
