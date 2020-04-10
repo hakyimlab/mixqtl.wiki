@@ -285,8 +285,7 @@ This takes about 10gb of ram, and 1 hour in a 3Mhz processor.
 
 The output is a gzipped text file with tabular data 
 (this scripts only outputs gzipped results, even if the user supplies a file name with different extension).
-For every gene, it contains all results for variants in the cis-window around its transcription start site 
-and transcription end site.
+For every gene, it contains all results for variants in the cis-window `[transcription start site -window, transcription end site + window]`.
 
 Columns are:
 - **gene**: gene ID (in our sample data, Ensembl ID)
@@ -319,7 +318,7 @@ Columns are:
 - **-weight_cap**: (type="double", default=100), `min(weight_cap, floor(sample_size / 10))` will be used as a proportionality factor `WC`, 
 so that when performing harmonic sum of allele-specific counts from each haplotype, weights are capped at `min(weight)*WC` 
 - **-asc_cap**: (type="integer", default=5000), allele-specific count observations higher than this cap will be dropped
-- **-window**: (type="integer", default=1000000), allows definition of cis-window for a gene as `[transcription start size - window, transcription end size + window]`
+- **-window**: (type="integer", default=1000000), allows definition of cis-window for a gene as `[transcription start size - window, transcription start size + window]`
 - **-library_size**: path to file with library size
 - **-variant_annotation**: path to variant annotation file
 - **-haplotype_1**: path to genotypes of haplotype 1
