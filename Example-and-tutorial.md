@@ -1,3 +1,5 @@
+# When you edit please use the one under hakyimlab [here](https://github.com/hakyimlab/mixqtl/wiki/Example-and-tutorial)
+
 # Introduction
 
 `mixQTL` is a method to compute eQTL associations,
