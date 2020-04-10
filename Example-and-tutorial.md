@@ -267,7 +267,7 @@ In te following, assume that:
 You can run `mixqtl` from the command line like so:
 
 ```bash
-Rscript $MIXQTL/scripts/kk_run_mixqtl_conda.R \
+Rscript $MIXQTL/scripts/run_mixqtl.R \
 -library_size $DATA/geuvadis.library_size.tsv.gz \
 -variant_annotation $DATA/geuvadis_22_variant_annotation.txt.gz \
 -window 1000000 \
