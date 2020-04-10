@@ -11,7 +11,7 @@ We provide two implementations.
 
 First, an **R**-based implementation that is simpler to deploy and run from the command line.
 This is robust and can run on any modern pc with enough RAM (typically 20gb for the process).
-This implementation is available [here](https://github.com/liangyy/mixqtl).
+This implementation is available [here](https://github.com/hakyimlab/mixqtl).
 This tutorial is concerned with this implementation.
 
 Additionally, for the power user, we provide a pilot implementation with tensorQTL in this [fork](https://github.com/liangyy/tensorqtl) with a sample jupyter notebook [here](https://github.com/liangyy/process-geuvadis-mixqtl/blob/master/test_run/mixqtl_run.ipynb). A more streamlined version is being implemented in the official tensorQTL repo [here](https://github.com/broadinstitute/tensorqtl).
@@ -19,7 +19,7 @@ Additionally, for the power user, we provide a pilot implementation with tensorQ
 
 # Software installation.
 
-We rely on the `R` implementation available [here](https://github.com/liangyy/mixqtl).
+We rely on the `R` implementation available [here](https://github.com/hakyimlab/mixqtl).
 This is an `R` package meant to be installed with `devtools`.
 The software repository contains an `R` script for convenience.
 
@@ -64,7 +64,7 @@ install.packages("glmnet")
 In a UNIX terminal with git, run the following:
 
 ```
-git clone git@github.com:liangyy/mixqtl.git
+git clone git@github.com:hakyimlab/mixqtl.git
 cd mixqtl/
 #start R
 R
@@ -245,7 +245,7 @@ We tipycally ran `mixqtl` by chromosome, so that we can parallelize the jobs in 
 ### haplotype genotype
 
 We provide a python-based script to convert from vcf genotypes to this script's supported format in this repository,
-[parse_vcf.py](https://github.com/liangyy/mixqtl/blob/master/scripts/parse_vcf.py). 
+[parse_vcf.py](https://github.com/hakyimlab/mixqtl/blob/master/scripts/parse_vcf.py). 
 It depends on python 3, `cyvcf2`, and can be run like so:
 ```bash
 wget https://www.ebi.ac.uk/arrayexpress/files/E-GEUV-1/GEUVADIS.chr22.PH1PH2_465.IMPFRQFILT_BIALLELIC_PH.annotv2.genotypes.vcf.gz
