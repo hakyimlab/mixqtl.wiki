@@ -4,5 +4,5 @@ Welcome to the `mixqtl` wiki!
 
 # Tutorial and command-line manual
 
-Check [here](https://github.com/liangyy/mixqtl/wiki/Example-and-tutorial) for a tutorial,
+Check [here](https://github.com/hakyimlab/mixqtl/wiki/Example-and-tutorial) for a tutorial,
 explanation of input formats, output. and command-line arguments.
