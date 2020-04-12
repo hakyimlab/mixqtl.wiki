@@ -186,6 +186,8 @@ peerFactor3 0.0422907  -0.00657513
 
 ```
 
+*Note*: if you'd like to use PEER factors as covariates (to identify hidden confounders in expression data), we suggest performing PEER analysis on the matrix with `log (total count / library size)` as entry where the zero counts are imputed (*e.g.* via `impute::impute.knn` in `R`).
+
 **gene annotation file**: a gene annotation file is necessary mostly for specifying each gene's coordinates.
 ```bash
 gene_id           gene_name    gene_type	  chromosome start end
