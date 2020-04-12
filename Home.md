@@ -7,5 +7,5 @@ For users who want to perform massive analysis on a set of genes, we also provid
 
 # Tutorial and command-line manual
 
-* For **the command-line tool mapping cis-eQTL**, check [here](https://github.com/hakyimlab/mixqtl/wiki/Example-and-tutorial) for a tutorial, explanation of input formats, output formats and command-line arguments.
+* For **the command-line tool mapping cis-eQTL**, check [here](https://github.com/hakyimlab/mixqtl/wiki/Example-and-tutorial-of-command-line-tool) for a tutorial, explanation of input formats, output formats and command-line arguments.
 * If interested in using **`mixqtl` functionalities in `R`**, check [here](https://github.com/hakyimlab/mixqtl/wiki/r-tutorial) for a quick start.
