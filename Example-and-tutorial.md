@@ -240,7 +240,7 @@ If this behavior is undesired, the user must impute missing data according to th
 The sample data contains only variants from chromosome 22.
 A user can have data from all autosomes in the haplotype files, or just one chromosome.
 The script will run for every gene with available variant data, and skip the rest.
-We tipycally ran `mixqtl` by chromosome, so that we can parallelize the jobs in an HPC cluster accordingly.
+We typically ran `mixqtl` by chromosome, so that we can parallelize the jobs in an HPC cluster accordingly.
 
 ### haplotype genotype
 
