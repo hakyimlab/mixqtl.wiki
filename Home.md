@@ -1,8 +1,11 @@
 Welcome to the `mixqtl` wiki!
 
-`mixqtl` is a method to perform QTL of expression data integrating total read count and allele-specific expression.
+`mixqtl` is a method to perform QTL analysis of expression data integrating total read count and allele-specific expression.
+
+This repository hosts the R package that ship you with the mixQTL, mixFine, and mixPred implementations in R, which process one gene at a time.
+For users who want to perform massive analysis on a set of genes, we also provide R script which lets you run mixQTL from the command-line.
 
 # Tutorial and command-line manual
 
-Check [here](https://github.com/hakyimlab/mixqtl/wiki/Example-and-tutorial) for a tutorial,
-explanation of input formats, output. and command-line arguments.
+* For **the command-line tool mapping cis-eQTL**, check [here](https://github.com/hakyimlab/mixqtl/wiki/Example-and-tutorial) for a tutorial, explanation of input formats, output formats and command-line arguments.
+* If interested in using **`mixqtl` functionalities in `R`**, check [here](https://github.com/hakyimlab/mixqtl/wiki/r-tutorial) for a quick start.
