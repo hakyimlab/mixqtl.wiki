@@ -250,7 +250,7 @@ It depends on python 3, `cyvcf2`, and can be run like so:
 ```bash
 wget https://www.ebi.ac.uk/arrayexpress/files/E-GEUV-1/GEUVADIS.chr22.PH1PH2_465.IMPFRQFILT_BIALLELIC_PH.annotv2.genotypes.vcf.gz
 
-python /home/heroico/Documents/Projects/3rd/yanyu/mixqtl/scripts/parse_vcf.py \
+python [path-to-mixqtl-repository]/scripts/parse_vcf.py \
 -vcf GEUVADIS.chr22.PH1PH2_465.IMPFRQFILT_BIALLELIC_PH.annotv2.genotypes.vcf.gz \
 -output_prefix converted/geuvadis_
 ```
@@ -260,7 +260,7 @@ one file per chromosome.
 
 # Running mixQTL with sample data
 
-In te following, assume that:
+In the following, assume that:
 - `DATA` is an environment variable pointing to the unpacked sample data. e.g. `export DATA=home/you/mixqtl/sample_data`.
 - `MIXQTL` is an environment variable pointing to the local copy of the repository, such as `export MIXQTL=/home/you/mixqtl/mixqtl`.
 
