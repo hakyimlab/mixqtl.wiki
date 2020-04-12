@@ -274,7 +274,7 @@ Rscript $MIXQTL/scripts/run_mixqtl.R \
 -haplotype_1 $DATA/geuvadis_22_hap1.txt.gz \
 -haplotype_2 $DATA/geuvadis_22_hap2.txt.gz \
 -covariates $DATA/geuvadis.covariate.txt.gz \
--expression_annotation $DATA/gencode.v12.txt.gz \q
+-expression_annotation $DATA/gencode.v12.txt.gz \
 -expression_total_count $DATA/expression_count.txt.gz \
 -expression_count_1 $DATA/geuvadis.asc.h1.tsv.gz \
 -expression_count_2 $DATA/geuvadis.asc.h2.tsv.gz \
