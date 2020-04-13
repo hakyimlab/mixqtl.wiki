@@ -44,7 +44,7 @@ To load the data of one gene from the sample data, we provide an R function.
 
 ```{R}
 # in R console
-> source('https://gist.githubusercontent.com/liangyy/eae953bfd8af2bab89e18fa870bbabd7/raw/fe735a6423b1e1df00564b7cb8de4b31c61a9e8b/load_mixqtl_data_bundle.R')
+> source('https://gist.githubusercontent.com/liangyy/eae953bfd8af2bab89e18fa870bbabd7/raw/3aa7cf58deb4acc01fa10f9484e5ea74a9e8b908/load_mixqtl_data_bundle.R')
 > data_bundle = load_mixqtl_data_bundle(data_dir = 'path-to-sample-data')
 ```
 This command loads one gene (`ENSG00000198951.6` by default) in the sample data provided into R (variable named `data_bundle`).  
