@@ -159,3 +159,46 @@ We can use `summary(output_mixfine)$vars` to extract the variant-level posterior
 And use `summary(output_mixfine)$cs` to extract the cluster-leve; posterior inclusion probability. 
 For more details, you can consult `susieR` [documentation](https://stephenslab.github.io/susieR/).
 Notice that the variant is labeled by index in the output, which follows the order in `data_bundle$haplotype1` and `data_bundle$haplotype2`.
+
+## mixPred
+
+```{R}
+> output_mixpred = mixqtl::mixpred(
+  geno1 = data_bundle$haplotype1, 
+  geno2 = data_bundle$haplotype2,
+  y1 = data_bundle$count_df$asc1,
+  y2 = data_bundle$count_df$asc2,
+  ytotal = data_bundle$count_df$trc,
+  lib_size = data_bundle$count_df$lib_size,
+  cov_offset = covariate_offset
+)
+> head(output_mixpred$beta, 3)
+            s13 snp_22_42418736 snp_22_42418910 
+    0.341178470     0.000000000     0.002937765
+```
+In its returns, `output_mixpred$beta` is the weights of the prediction model where the first entry is intercept and the subsequent ones are the weights for the variants.
+It also returns the model fitting details on the regularization path in `output_mixpred$fit`. 
+
+So, as an example, the in-sample prediction performance (by Pearson's correlation) can be calculated as follow.
+Removing observations with the total count equal to zero.
+
+```{R}
+> y_predict = (data_bundle$haplotype1 + data_bundle$haplotype2) %*% output_mixpred$beta[-1]
+> y_observe = data_bundle$count_df %>% mutate(y = log(trc / lib_size / 2)) %>% pull(y)
+> cor(
+  y_predict[!is.infinite(y_observe)],
+  y_observe[!is.infinite(y_observe)]
+)
+[1] 0.3231905
+```
+
+# Further information
+
+For more details on using `mixqtl` as an R package, please consult the documentation (in R console).
+
+* Calculate effect of covariate: `?mixqtl::regress_against_covariate`
+* Running mixQTL: `?mixqtl::mixqtl`
+* Runing mixFine: `?mixqtl::mixfine`
+* Running mixPred: `?mixqtl::mixpred`
+
+
