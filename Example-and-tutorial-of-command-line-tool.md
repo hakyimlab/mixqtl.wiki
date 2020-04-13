@@ -59,6 +59,28 @@ remotes::install_github("trevorld/r-argparse")
 install.packages("glmnet")
 ```
 
+### Issues with Mac OS and Conda
+
+Some users reported that the above installation instructions had issues when installing elastic net.
+An alternative is to generate a conda environment as in the following from the command line::
+
+```bash
+conda create -n mixqtl -c r r
+conda activate mixqtl
+conda install r-essentials
+conda install -c conda-forge r-devtools
+conda install -c r r-data.table
+conda install -c conda-forge r-fansi
+conda install -c conda-forge r-expm # required by susieR and failed to be installed automatically
+conda install -c conda-forge r-glmnet
+```
+
+Then run in R
+```R
+devtools::install_github("stephenslab/susieR@0.9.0")
+remotes::install_github("trevorld/r-argparse")
+```
+
 ## mixQTL installation
 
 In a UNIX terminal with git, run the following:
