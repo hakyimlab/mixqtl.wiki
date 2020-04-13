@@ -212,10 +212,10 @@ peerFactor3 0.0422907  -0.00657513
 
 **gene annotation file**: a gene annotation file is necessary mostly for specifying each gene's coordinates.
 ```bash
-gene_id           gene_name    gene_type	  chromosome start end
-ENSG00000223972.4 DDX11L1      pseudogene     1          11869 14412
-ENSG00000227232.3 WASH7P       pseudogene     1          14363 29806
-ENSG00000243485.1 MIR1302-11   antisense      1          29554 31109
+gene_id           gene_name    gene_type  chromosome start end   strand
+ENSG00000223972.4 DDX11L1      pseudogene 1          11869 14412 +
+ENSG00000227232.3 WASH7P       pseudogene 1          14363 29806 +
+ENSG00000243485.1 MIR1302-11   antisense  1          29554 31109 -
 ...
 ```
 
