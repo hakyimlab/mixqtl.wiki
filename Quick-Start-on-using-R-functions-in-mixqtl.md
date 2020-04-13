@@ -44,7 +44,7 @@ To load the data of one gene from the sample data, we provide an R function.
 
 ```{R}
 # in R console
-> source('https://gist.githubusercontent.com/liangyy/eae953bfd8af2bab89e18fa870bbabd7/raw/3aa7cf58deb4acc01fa10f9484e5ea74a9e8b908/load_mixqtl_data_bundle.R')
+> source('https://gist.githubusercontent.com/liangyy/eae953bfd8af2bab89e18fa870bbabd7/raw/a4739882718301138a2e7def1de696e2bc38bad2/load_mixqtl_data_bundle.R')
 > data_bundle = load_mixqtl_data_bundle(data_dir = 'path-to-sample-data')
 ```
 This command loads one gene (`ENSG00000198951.6` by default) in the sample data provided into R (variable named `data_bundle`).  
@@ -62,15 +62,15 @@ The covariate matrix is in `data_bundle$covariate_df`.
 
 # genotypes
 > head(data_bundle$haplotype1[, 1:3], 3)
-        snp_22_42418736 snp_22_42418910 snp_22_42418914
-HG00096               0               1               0
-HG00097               0               1               0
-HG00099               0               0               0
+        snp_22_42456874 snp_22_42457550 indel:1D_22_42457798
+HG00096               0               0                    0
+HG00097               0               0                    0
+HG00099               0               0                    0
 > head(data_bundle$haplotype2[, 1:3], 3)
-        snp_22_42418736 snp_22_42418910 snp_22_42418914
-HG00096               0               0               0
-HG00097               0               1               0
-HG00099               0               1               0
+        snp_22_42456874 snp_22_42457550 indel:1D_22_42457798
+HG00096               0               0                    0
+HG00097               0               0                    0
+HG00099               0               0                    0
 
 # covariates
 > head(data_bundle$covariate_df[, 1:3], 3)
@@ -114,16 +114,17 @@ The returned variable `covariate_offset` contains the estimated effect of covari
   cov_offset = covariate_offset
 )
 > head(output_mixqtl, 3)
-      pval.trc stat.trc stat_type.trc  bhat.trc     se.trc  pval.asc   stat.asc stat_type.asc
-1 2.839551e-01 1.071477         z-val 0.1394529 0.13015015 0.8214546  0.2256745         z-val
-2 7.190817e-08 5.386337         z-val 0.1022400 0.01898136 0.6158954 -0.5016760         z-val
-3 1.017457e-01 1.636449         z-val 0.1112652 0.06799188 0.2699676  1.1031373         z-val
-      bhat.asc      se.asc pval.meta stat.meta   bhat.meta     se.meta method.meta
-1  0.010723536 0.047517704 0.5622805 0.5794575 0.025864558 0.044635819        meta
-2 -0.003160502 0.006299886 0.2222487 1.2205704 0.007297992 0.005979166        meta
-3  0.019886582 0.018027296 0.1373613 1.4856894 0.025888456 0.017425213        meta
+   pval.trc   stat.trc stat_type.trc     bhat.trc     se.trc  pval.asc   stat.asc stat_type.asc
+1 0.7737135  0.2875209         z-val  0.009712545 0.03378031 0.7449171 -0.3253487         z-val
+2 0.4267319  0.7947964         z-val  0.039456923 0.04964406 0.6684621 -0.4282596         z-val
+3 0.5648641 -0.5756318         z-val -0.036786929 0.06390705 0.8329231 -0.2109540         z-val
+      bhat.asc     se.asc pval.meta  stat.meta    bhat.meta    se.meta method.meta
+1 -0.005375388 0.01652193 0.8682058 -0.1659380 -0.002462819 0.01484181        meta
+2 -0.006298123 0.01470632 0.8533296 -0.1848718 -0.002606808 0.01410062        meta
+3 -0.005557280 0.02634356 0.6785732 -0.4144109 -0.010093158 0.02435544        meta
 ```
 It returns the association statistics of mixQTL along with the subproblem ascQTL (with suffix `asc`) and trcQTL (with suffix `trc`).
+The ordering of rows in the same of the ordering variants in the input haplotypes.
 
 * Columns with prefix `bhat` shows the estimated effect size (in log aFC scale between effect allele and non-effect allele).
 * Columns with prefix `se` shows the standard error of `bhat`.
@@ -145,13 +146,14 @@ output_mixfine = mixqtl::mixfine(
   cov_offset = covariate_offset
 )
 > head(summary(output_mixfine)$vars, 3)
-    variable variable_prob cs
-56        56    0.88110780  1
-120      120    0.09601557  1
-8          8    0.01756189 -1
+   variable variable_prob cs
+64       64     0.6507294  1
+71       71     0.3491084  1
+28       28     0.2615278  2
 > head(summary(output_mixfine)$cs, 3)
-  cs cs_log10bf cs_avg_r2 cs_min_r2 variable
-1  1   48.06057 0.9892381 0.9785344   56,120
+  cs cs_log10bf cs_avg_r2 cs_min_r2       variable
+1  1     0.0000 0.9953482 0.9907073          64,71
+2  2    68.5348 0.9923761 0.9821885 28,30,32,33,57
 ```
 
 MixFine runs `susieR::susie` internally and it redirects the `susieR::susie` output as the returned variable. 
@@ -173,8 +175,8 @@ Notice that the variant is labeled by index in the output, which follows the ord
   cov_offset = covariate_offset
 )
 > head(output_mixpred$beta, 3)
-            s13 snp_22_42418736 snp_22_42418910 
-    0.341178470     0.000000000     0.002937765
+            s33 snp_22_42456874 snp_22_42457550 
+              0               0               0 
 ```
 In its returns, `output_mixpred$beta` is the weights of the prediction model where the first entry is intercept and the subsequent ones are the weights for the variants.
 It also returns the model fitting details on the regularization path in `output_mixpred$fit`. 
@@ -189,7 +191,7 @@ Removing observations with the total count equal to zero.
   y_predict[!is.infinite(y_observe)],
   y_observe[!is.infinite(y_observe)]
 )
-[1] 0.3231905
+[1] 0.319416
 ```
 
 # Further information
