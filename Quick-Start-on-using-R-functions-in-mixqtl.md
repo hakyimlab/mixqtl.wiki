@@ -136,7 +136,7 @@ The ordering of rows in the same of the ordering variants in the input haplotype
 ## Running mixFine
 
 ```{R}
-output_mixfine = mixqtl::mixfine(
+> output_mixfine = mixqtl::mixfine(
   geno1 = data_bundle$haplotype1, 
   geno2 = data_bundle$haplotype2,
   y1 = data_bundle$count_df$asc1,
