@@ -139,8 +139,8 @@ loaded via a namespace (and not attached):
 # Sample data
 
 We have released a sample data set to test this code on.
-You can find it in a [Zenodo repository](https://zenodo.org/record/3745173#.Xo4aGZROm00),
-with the following [direct download link](https://zenodo.org/record/3745173/files/sample_data.tar?download=1).
+You can find it in a [Zenodo repository](https://zenodo.org/record/3749838#.XpR9pZROm00),
+with the following [direct download link](https://zenodo.org/record/3749838/files/sample_data.tar?download=1).
 
 YOu should download this to your computing environment and untar it.
 ```bash
