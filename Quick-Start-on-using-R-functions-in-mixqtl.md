@@ -1,6 +1,6 @@
 # Overview
 
-On this page, we introduce the usage of `mixqtl` as an R package.
+On this page, we introduce the usage of `mixqtl` as an R package. It takes about 10 minutes to go through the materials. The code takes less than 5 minutes to run. 
 
 ## Installation
 
@@ -162,6 +162,8 @@ And use `summary(output_mixfine)$cs` to extract the cluster-leve; posterior incl
 For more details, you can consult `susieR` [documentation](https://stephenslab.github.io/susieR/).
 Notice that the variant is labeled by index in the output, which follows the order in `data_bundle$haplotype1` and `data_bundle$haplotype2`.
 
+*Note* that the prediction performance could be different from the ones shown below due to the randomness introduced by the internal cross-validation scheme.
+
 ## mixPred
 
 ```{R}
@@ -182,7 +184,7 @@ In its returns, `output_mixpred$beta` is the weights of the prediction model whe
 It also returns the model fitting details on the regularization path in `output_mixpred$fit`. 
 
 So, as an example, the in-sample prediction performance (by Pearson's correlation) can be calculated as follow.
-Removing observations with the total count equal to zero.
+Removing observations with the total count equal to zero. 
 
 ```{R}
 > y_predict = (data_bundle$haplotype1 + data_bundle$haplotype2) %*% output_mixpred$beta[-1]
