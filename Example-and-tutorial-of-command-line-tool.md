@@ -21,7 +21,7 @@ A computationally efficient GPU-based implementation can be found in the officia
 
 We rely on the `R` implementation available [here](https://github.com/hakyimlab/mixqtl).
 This is an `R` package meant to be installed with `devtools`.
-The software repository contains an `R` script for convenience.
+The software repository also contains an `R` script for convenience.
 
 ## Prerequisites
 
@@ -33,7 +33,7 @@ glmnet  3.0.2
 susieR  0.9.0
 ```
 
-The command line implementation additionally depends on the following packages:
+The command-line implementation additionally depends on the following packages:
 ```bash
 reader     1.3.1
 data.table 1.12
@@ -41,6 +41,7 @@ argparse   2.0.2
 ```
 
 A working environment with the appropriate software can be generated with conda.
+The full installation process takes about 15 minutes. 
 In a UNIX terminal with
 
 ```bash
