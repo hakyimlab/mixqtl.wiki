@@ -89,6 +89,7 @@ In a UNIX terminal with git, run the following:
 ```
 git clone git@github.com:hakyimlab/mixqtl.git
 cd mixqtl/
+
 # install a modified version of emma R package
 R CMD INSTALL third_party/emma_1.1.2.1.tar.gz
 
